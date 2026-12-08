@@ -79,15 +79,26 @@ lakehouses:
           - schema
           - enzyme discovery
           - AI
+        documentation_url: https://github.com/janakagithub/ideas-bridge
+        version: tetrad_v1
+        source_type: object_storage
+        database_engine: other
+        row_count: 3247
+        table_count: 12
         data_quality_notes: >-
-          In development under the Genesis Mission / DOE BER IDeA (Intelligent
-          Design Assistant) concept. Two-agent design: a discovery agent that
-          ranks enzyme families against a plain reaction description, and a
-          reasoner agent that predicts and explains mutational effects on
-          catalysis. Class list is proposed and pending formal LinkML
-          implementation; repo link and 'using LinkML' / 'production' status
-          to be updated once the schema is stood up. Supports embargoed data
-          and pipelines/workflows.
+          Under the Genesis Mission / DOE BER IDeA (Intelligent Design Assistant)
+          concept. The first concrete resource is the Argonne IDEaS
+          enzyme-engineering dataset (AI-guided amide / oligoamide synthesis),
+          delivered as a typed Apache Iceberg v2 warehouse (tetrad_v1, 12 tables,
+          3247 rows) with a generated LinkML schema. A map-up pipeline
+          (github.com/janakagithub/ideas-bridge) transforms every measured value
+          into a central-schema Measurement row; the assay-readout bridge_property
+          terms are proposed in bridge-central-schema#68. Modeled with LinkML;
+          loading into the production lakehouse is pending the project's ELT
+          architecture. Supports embargoed data and pipelines/workflows.
+          Additional contacts (the registry's contact_point is single-valued, see
+          lakehouse-registry#21): Janaka Edirisinghe (janakae@anl.gov),
+          implementation; Christopher S. Henry (chenry@anl.gov), schema design.
 
       - id: ber_registry:schema-plant-phenotyping
         title: plant phenotyping schema
